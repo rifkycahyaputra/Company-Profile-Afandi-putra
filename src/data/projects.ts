@@ -1,4 +1,6 @@
-﻿import type {
+import { demoPortfolioEnabled } from '../config/portfolio'
+import { createDemoProjects } from './demo-projects'
+import type {
   DocumentationStage,
   Project,
   ProjectCategory,
@@ -23,4 +25,14 @@ export const documentationStages: readonly DocumentationStage[] = [
 ]
 
 // Add only projects approved for publication, with verified descriptions and images.
-export const projects: readonly Project[] = []
+const officialProjects: readonly Project[] = []
+export const projects = demoPortfolioEnabled
+  ? [...officialProjects, ...createDemoProjects()]
+  : officialProjects
+export const featuredProjects = projects
+  .filter((project) => project.featured)
+  .slice(0, 4)
+
+export function projectPath(project: Project) {
+  return `/portofolio/${project.slug}/`
+}

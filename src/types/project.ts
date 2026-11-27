@@ -1,4 +1,4 @@
-﻿export type ProjectCategory =
+export type ProjectCategory =
   'Konstruksi' | 'Renovasi' | 'Arsitektur' | 'Interior' | 'Custom Furniture'
 
 export type DocumentationStage =
@@ -31,6 +31,8 @@ export interface Project {
   year?: number
   status?: string
   description: string
+  overview?: string
+  isDemo?: boolean
   scopeOfWork?: string[]
   concept?: string
   coverImage: ProjectImage

@@ -1,3 +1,5 @@
+import FeaturedProjects from '../components/FeaturedProjects'
+import { featuredProjects } from '../data/projects'
 import { Reveal, StaggerList } from '../components/RevealOnScroll'
 import { Link } from 'react-router-dom'
 import { Consultation, Photo, ServiceList } from '../components/Sections'
@@ -59,25 +61,29 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
-      <section className="section wrap">
-        <Reveal>
-          <div className="split">
-            <div>
-              <p className="eyebrow">Portofolio</p>
-              <h2>Proyek pilihan</h2>
-              <p className="lede">
-                Dokumentasi proyek resmi akan ditampilkan setelah tersedia.
-              </p>
-              <Link className="text-link" to="/portofolio">
-                Lihat semua proyek
-              </Link>
+      {featuredProjects.length > 0 ? (
+        <FeaturedProjects />
+      ) : (
+        <section className="section wrap">
+          <Reveal>
+            <div className="split">
+              <div>
+                <p className="eyebrow">Portofolio</p>
+                <h2>Proyek pilihan</h2>
+                <p className="lede">
+                  Dokumentasi proyek resmi akan ditampilkan setelah tersedia.
+                </p>
+                <Link className="text-link" to="/portofolio">
+                  Lihat semua proyek
+                </Link>
+              </div>
+              <Reveal>
+                <Photo />
+              </Reveal>
             </div>
-            <Reveal>
-              <Photo />
-            </Reveal>
-          </div>
-        </Reveal>
-      </section>
+          </Reveal>
+        </section>
+      )}
       <section className="section muted">
         <div className="wrap">
           <Reveal>

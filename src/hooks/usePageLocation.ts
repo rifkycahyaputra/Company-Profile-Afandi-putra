@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { getSeo } from '../utils/seo'
 
@@ -14,7 +14,9 @@ export function usePageLocation() {
       'og:title': seo.title,
       'og:description': seo.description,
       'og:url': seo.canonical ?? '',
-      robots: seo.canonical ? 'index, follow' : 'noindex, follow',
+      'og:image': seo.image,
+      'og:image:alt': seo.imageAlt,
+      robots: seo.indexable ? 'index, follow' : 'noindex, follow',
     }
     for (const [key, value] of Object.entries(values)) {
       document

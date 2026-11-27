@@ -2,36 +2,10 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { projectCategories } from '../data/projects'
 import type { Project, ProjectCategory } from '../types/project'
-import ProjectDetail, { PortfolioImage } from './ProjectDetail'
+import { ProjectCard } from './ProjectCard'
 import { Reveal } from './RevealOnScroll'
 
 const pageSize = 6
-
-function ProjectCard({ project }: { project: Project }) {
-  const details = [project.location, project.status, project.year].filter(
-    Boolean,
-  )
-  return (
-    <Reveal>
-      <article className="project-card" id={project.slug}>
-        <div className="project-cover">
-          <PortfolioImage image={project.coverImage} />
-        </div>
-        <p className="eyebrow">{project.category}</p>
-        <h3>{project.title}</h3>
-        {details.length > 0 && (
-          <p className="project-meta">{details.join(' · ')}</p>
-        )}
-        <p>{project.description}</p>
-        {project.scopeOfWork?.length ||
-        project.concept ||
-        project.gallery?.length ? (
-          <ProjectDetail project={project} />
-        ) : null}
-      </article>
-    </Reveal>
-  )
-}
 
 export default function PortfolioGallery({
   projects,
@@ -43,20 +17,18 @@ export default function PortfolioGallery({
   const filtered = category
     ? projects.filter((project) => project.category === category)
     : projects
-  const featured = filtered.filter((project) => project.featured)
-  const regular = filtered.filter((project) => !project.featured)
-  // One shared budget keeps the mobile gallery short even with many featured projects.
-  const visibleFeatured = featured.slice(0, limit)
-  const visibleRegular = regular.slice(
-    0,
-    Math.max(0, limit - visibleFeatured.length),
-  )
 
   return (
     <section className="section editorial-section">
       <div className="wrap">
         <Reveal>
           <h2>Jelajahi proyek</h2>
+          {projects.some((project) => project.isDemo) && (
+            <p className="lede">
+              Entri bertanda Contoh Konsep merupakan rancangan fiktif dengan
+              visual ilustratif.
+            </p>
+          )}
         </Reveal>
         <div
           className="project-filters"
@@ -101,19 +73,9 @@ export default function PortfolioGallery({
             )}
           </div>
         )}
-        {visibleFeatured.length > 0 && (
-          <div className="gallery-group">
-            <p className="eyebrow">Proyek pilihan</p>
-            <div className="project-grid featured-grid">
-              {visibleFeatured.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </div>
-          </div>
-        )}
-        {visibleRegular.length > 0 && (
+        {filtered.length > 0 && (
           <div className="project-grid gallery-group">
-            {visibleRegular.map((project) => (
+            {filtered.slice(0, limit).map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
@@ -124,7 +86,7 @@ export default function PortfolioGallery({
             className="button gallery-more"
             onClick={() => setLimit((count) => count + pageSize)}
           >
-            Muat lebih banyak
+            Muat Lebih Banyak
           </button>
         )}
       </div>

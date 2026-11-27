@@ -3,14 +3,21 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { documentationStages } from '../data/projects'
 import type { Project, ProjectImage, ProjectPhoto } from '../types/project'
 
-export function PortfolioImage({ image }: { image: ProjectImage }) {
+export function PortfolioImage({
+  image,
+  priority = false,
+}: {
+  image: ProjectImage
+  priority?: boolean
+}) {
   return (
     <img
       src={image.src}
       alt={image.alt}
       width={image.width}
       height={image.height}
-      loading="lazy"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
       decoding="async"
     />
   )
@@ -19,9 +26,11 @@ export function PortfolioImage({ image }: { image: ProjectImage }) {
 function ProjectGallery({
   photos,
   title,
+  demo,
 }: {
   photos: ProjectPhoto[]
   title: string
+  demo?: boolean
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
@@ -34,13 +43,13 @@ function ProjectGallery({
 
   return (
     <>
-      <h4>Dokumentasi proyek</h4>
+      <h2>{demo ? 'Galeri ilustrasi' : 'Galeri proyek'}</h2>
       {documentationStages.map((stage) => {
         const entries = photos.filter((item) => item.stage === stage)
         if (!entries.length) return null
         return (
           <div key={stage} className="project-stage">
-            <h5>{stage}</h5>
+            <h3>{stage}</h3>
             <ul className="project-thumbs">
               {entries.map((item) => (
                 <li key={item.src}>
@@ -120,12 +129,11 @@ function ProjectGallery({
 
 export default function ProjectDetail({ project }: { project: Project }) {
   return (
-    <details className="project-detail">
-      <summary>Detail proyek</summary>
+    <div className="project-detail">
       <div className="project-detail-body">
         {project.scopeOfWork?.length ? (
           <>
-            <h4>Lingkup pekerjaan</h4>
+            <h2>Lingkup pekerjaan</h2>
             <ul className="scope-list">
               {project.scopeOfWork.map((item) => (
                 <li key={item}>{item}</li>
@@ -135,14 +143,18 @@ export default function ProjectDetail({ project }: { project: Project }) {
         ) : null}
         {project.concept && (
           <>
-            <h4>Konsep desain</h4>
+            <h2>Konsep desain</h2>
             <p>{project.concept}</p>
           </>
         )}
         {project.gallery?.length ? (
-          <ProjectGallery photos={project.gallery} title={project.title} />
+          <ProjectGallery
+            photos={project.gallery}
+            title={project.title}
+            demo={project.isDemo}
+          />
         ) : null}
       </div>
-    </details>
+    </div>
   )
 }

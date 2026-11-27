@@ -841,8 +841,7 @@ html {
 .project-types li {
   border-bottom: 1px solid var(--line);
 }
-.editorial-accordion summary,
-.project-detail summary {
+.editorial-accordion summary {
   cursor: pointer;
   min-height: 44px;
   padding-block: 0.75rem;
@@ -915,9 +914,6 @@ html {
   object-fit: cover;
   transition: transform 400ms ease;
 }
-.featured-grid .project-cover img {
-  aspect-ratio: 16 / 10;
-}
 .project-card:hover .project-cover img {
   transform: scale(1.025);
 }
@@ -929,11 +925,6 @@ html {
 }
 .project-detail {
   border-top: 1px solid var(--line);
-}
-.project-detail h4,
-.project-stage h5 {
-  font-weight: 700;
-  margin-bottom: 0.4rem;
 }
 .project-detail-body > :not(:first-child),
 .project-stage {
@@ -992,9 +983,6 @@ html {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .featured-grid > :first-child {
-    grid-column: 1 / -1;
-  }
 }
 @media (max-width: 767px) {
   .editorial-hero .split,
@@ -1006,5 +994,71 @@ html {
   }
   .project-timeline li {
     padding-bottom: 0.9rem;
+  }
+}
+.home-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+.home-project-grid .project-cover img {
+  aspect-ratio: 16 / 10;
+}
+.project-card-link {
+  display: block;
+}
+.project-card-link:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.project-card .project-meta {
+  margin-block: 0.35rem;
+}
+.project-detail-cover {
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+.project-detail-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.project-detail-body {
+  margin-top: 1.4rem;
+}
+.project-detail-body h2 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.6rem, 4vw, 2.7rem);
+}
+.project-stage h3 {
+  margin-bottom: 0.4rem;
+}
+@media (min-width: 68rem) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .home-project-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82%, 22rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.35rem;
+  }
+  .home-project-grid > * {
+    scroll-snap-align: start;
+    scroll-margin-inline: 0.35rem;
+    min-width: 0;
+  }
+  .project-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0.35rem;
+  }
+  .project-filters button {
+    flex: none;
+    white-space: nowrap;
   }
 }

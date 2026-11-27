@@ -20,9 +20,14 @@ try {
       copyPublicDir: false,
     },
   })
-  const { paths, render, getSeo, origin, organization } = await import(
-    pathToFileURL(join(temporary, 'entry-server.js')).href
-  )
+  const { paths, render, getSeo, origin, organization, demoPortfolioEnabled } =
+    await import(pathToFileURL(join(temporary, 'entry-server.js')).href)
+  if (!demoPortfolioEnabled) {
+    await rm(join(dist, 'images', 'projects', 'demo'), {
+      recursive: true,
+      force: true,
+    })
+  }
   const template = await readFile(join(dist, 'index.html'), 'utf8')
 
   for (const path of paths) {
@@ -30,12 +35,12 @@ try {
     const metadata = [
       `<title>${escape(seo.title)}</title>`,
       `<meta name="description" content="${escape(seo.description)}">`,
-      `<meta name="robots" content="${seo.canonical ? 'index, follow' : 'noindex, follow'}">`,
+      `<meta name="robots" content="${seo.indexable ? 'index, follow' : 'noindex, follow'}">`,
       `<meta property="og:title" content="${escape(seo.title)}">`,
       `<meta property="og:description" content="${escape(seo.description)}">`,
       `<meta property="og:url" content="${escape(seo.canonical ?? '')}">`,
       `<meta property="og:image" content="${escape(seo.image)}">`,
-      '<meta property="og:image:alt" content="Ilustrasi arsitektur hunian tropis">',
+      `<meta property="og:image:alt" content="${escape(seo.imageAlt)}">`,
       '<meta property="og:type" content="website">',
       '<meta property="og:locale" content="id_ID">',
       '<meta property="og:site_name" content="PT Afandi Putra">',
@@ -62,7 +67,7 @@ try {
   }
 
   const sitemap = paths
-    .filter((path) => path !== '/404')
+    .filter((path) => getSeo(path).indexable)
     .map((path) => `  <url><loc>${escape(getSeo(path).canonical)}</loc></url>`)
     .join('\n')
   await writeFile(

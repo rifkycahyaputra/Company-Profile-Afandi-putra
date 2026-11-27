@@ -1,4 +1,6 @@
-﻿import { Route, Routes } from 'react-router-dom'
+import { projectPath, projects } from './data/projects'
+import ProjectPage from './pages/ProjectPage'
+import { Route, Routes } from 'react-router-dom'
 import { domAnimation, LazyMotion } from 'motion/react'
 import SiteLayout from './layouts/SiteLayout'
 import Home from './pages/Home'
@@ -21,6 +23,13 @@ export default function App() {
             const Screen = screens[index]
             return <Route key={path} path={path} element={<Screen />} />
           })}
+          {projects.map((project) => (
+            <Route
+              key={project.id}
+              path={projectPath(project)}
+              element={<ProjectPage project={project} />}
+            />
+          ))}
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
